@@ -1,6 +1,8 @@
 # Issue 03 Event summary needs both reviewed helpers
 
-GitHub issue: https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/3
+Source issue: https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/3
+
+Your issue: use issues.summary.url in workshop.json after setup.
 
 Dependency: issues 01 and 02 must pass their targeted suites and receive review first. Owner: coordinator, after explicit participant instruction. Edit only `src/summary.js`.
 
@@ -12,4 +14,4 @@ The provided fixture should produce remaining 4 and attendeeCount 2. Seat count 
 
 Visual checkpoint: with npm run web running from the coordinator checkout, refresh http://localhost:4173. The dashboard must show 4 remaining seats and 2 unique attendees from this same summary module. Keep frontend files unchanged.
 
-This is one issue assignment. Read its acceptance criteria before editing. Include the GitHub issue URL and local issue path in READY/BLOCKED messages. Do not take another issue. Keep the shared GitHub issue unchanged and open.
+This is one issue assignment. Read its acceptance criteria before editing. Include the GitHub issue URL and local issue path in READY/BLOCKED messages. Do not take another issue. Use the participant-owned issue URL in workshop.json for assignments and handoffs. Leave the source issue unchanged.

@@ -9,7 +9,9 @@ This teaching version follows the speaker’s always-on PC workflow: isolated co
 
 ## Plan
 
-Start with the issues selected by the participant; do not turn a vague file assignment into invented work. Read AGENTS.md and all three issue briefs in issues/. They link to the corresponding GitHub issues. Use the checked-in briefs as the fixed workshop baseline. Create an explicit issue-to-owner mapping: #1 to the capacity worker, #2 to the attendee worker, and #3 to the coordinator only after participant review and approval. Assign exactly one issue to each coding worker; workers do not take a second issue or expand their scope. Identify dependencies, writable source files, base revision, targeted tests, and the participant's review point. In plan-only mode, report the plan without creating agents, worktrees, or edits.
+Read workshop.json and verify that its repository is the participant’s fork and all mapped issue URLs belong to it. If the mapping is missing or still targets the source repository, stop for setup. The setup prompt explicitly authorizes fork creation and copied issue preparation; this orchestration skill is for the subsequent coding lab and does not repeat that setup.
+
+Read AGENTS.md and the three local issue briefs. Use issues.capacity for the capacity worker, issues.attendees for the attendee worker, and issues.summary for the coordinator only after participant review and approval. These are mapping keys in workshop.json, not literal GitHub issue numbers. Assign exactly one issue to each coding worker. Identify dependencies, writable source files, base revision, targeted tests, and the participant’s review point. Plan-only mode creates no agents, worktrees, or edits.
 
 ## Establish push delivery
 

@@ -2,7 +2,9 @@
 
 Read your assigned issue before editing. This project uses Node.js 22+ with no package dependencies. Inputs follow the fixture schema: capacity and seats are nonnegative integers, email and status are strings. Only confirmed registrations reserve seats or identify attendees. Do not add unrelated validation.
 
-The participant chooses the issues. The orchestrator reads each issue and its acceptance criteria, checks dependencies, and assigns exactly one issue to each coding worker. Issue #1 belongs to the capacity worker; #2 belongs to the attendee worker. Neither worker takes another issue. Issue #3 belongs to the coordinator only after participant review and approval. Use the checked-in issue copies as the workshop baseline; their GitHub links identify the shared briefs.
+The participant chooses their own copied issues. During setup, their AI agent forks the source repository and creates issue copies in that fork. Setup is explicitly allowed to enable Issues, create or reuse those copies, assign them to the participant, and write workshop.json plus updated local briefs. Every GitHub write must explicitly target the verified participant-owned fork, never RaihanParl/gdg-jakarta-agent-orchestration.
+
+For the coding lab, read workshop.json first. Its repository must be the participant’s fork, and every mapped issue URL must belong to it. The mapping, not source issue numbers, defines capacity, attendees, and summary. If it is missing or points upstream, stop for setup. The orchestrator reads each issue’s acceptance criteria and assigns exactly one issue per worker: capacity to the capacity worker, attendees to the attendee worker. The coordinator owns summary only after participant review and approval. Source issue numbers 1/2/3 are examples, not participant IDs.
 
 Each coding worker uses its own Git worktree and branch. Edit only the assigned source file. Read access to issues, tests, and fixtures is allowed. Keep tests, fixtures, package scripts, and instructions unchanged. Report a dependency when work needs another file.
 

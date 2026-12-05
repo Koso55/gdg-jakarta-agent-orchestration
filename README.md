@@ -8,20 +8,11 @@ The project starts with bugs: **3 tests pass and 8 fail**. The app shows 0 remai
 
 ## Start here
 
-Install Node.js 22+, Git, Herdr TUI, and Antigravity CLI. Sign in to Antigravity and try a Gemini prompt before the event. No `npm install` is needed.
+Install Node.js 22+, Git, GitHub CLI, Herdr TUI, and Antigravity CLI. Sign in to GitHub with your own account and test a Gemini prompt before the event. No npm install is needed.
 
-Use a fresh folder for each attempt:
+Open [the codelab](https://gdg-jakarta-agents-raihan.web.app/codelab.html#step-1), or the included codelab.html. Use its setup prompt to ask your AI agent to fork this repo, clone the fork into a fresh folder, and copy the three issue briefs into issues assigned to you. Forking the code does not copy the issues.
 
-```bash
-mkdir gdg-workshop-attempt-01 &&
-cd gdg-workshop-attempt-01 &&
-git clone --depth 1 --single-branch https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.git &&
-cd gdg-jakarta-agent-orchestration
-```
-
-If that outer folder already exists, choose another name. The worker folders will be created next to the project.
-
-Open `codelab.html` from the cloned folder, or read [codelab.md](codelab.md). You have already cloned the starter, so skip its clone block and continue with the tool checks. The [online guide](https://gdg-jakarta-agents-raihan.web.app/codelab.html) is the same workshop with a ZIP setup route.
+The agent records your repository and copied issue URLs in workshop.json and prints the absolute working-folder path. Use that clone for the lab, even if you downloaded the ZIP or first cloned this source repository. Your GitHub issue numbers may differ from the source examples.
 
 ## Open the app
 
@@ -33,7 +24,7 @@ Open the URL printed in the terminal, normally http://localhost:4173. Leave this
 
 The page reads `src/summary.js`. Refresh after integration to see your changes. The online preview always shows the unfinished starter; your edits appear in the local app.
 
-## Pick the issues
+## Source issue briefs
 
 | GitHub issue | Allowed file |
 | --- | --- |
@@ -41,7 +32,7 @@ The page reads `src/summary.js`. Refresh after integration to see your changes. 
 | [#2: Count unique confirmed emails](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/2) | `src/attendees.js` |
 | [#3: Combine both results](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/3) | `src/summary.js` |
 
-You select issues #1 and #2. The orchestrator checks their acceptance criteria and dependencies, then assigns exactly one issue to each worker in separate worktrees. `issues/` contains offline copies. You review each tested commit against its issue before approving issue #3, which the coordinator handles as the integration issue. Keep changes local; no PR or deployment is needed. Leave the shared GitHub issues open for other attendees.
+These links identify the source briefs. Select your capacity and attendee issue copies from workshop.json. The orchestrator checks dependencies and assigns one issue per worker in separate worktrees. After you review the commits, approve your mapped summary issue for integration. The core lab keeps code changes local; no PR or deployment is required. Do not modify the source repository’s issues.
 
 Run `npm test` for the full suite, or `npm run test:capacity`, `npm run test:attendees`, and `npm run test:summary` for each task. `npm run demo` prints the summary as JSON.
 

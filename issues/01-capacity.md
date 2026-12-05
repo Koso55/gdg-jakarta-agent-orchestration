@@ -1,6 +1,8 @@
 # Issue 01 Capacity counts seats incorrectly
 
-GitHub issue: https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/1
+Source issue: https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/1
+
+Your issue: use this file’s entry in workshop.json after setup.
 
 Owner: capacity worker. Edit only `src/capacity.js`.
 
@@ -14,4 +16,4 @@ After the targeted suite passes, commit only your assigned source file in your o
 
 Follow the one-commit and review-fix rules in `AGENTS.md`. After READY, leave your files unchanged until the coordinator replies.
 
-This is one issue assignment. Read its acceptance criteria before editing. Include the GitHub issue URL and local issue path in READY/BLOCKED messages. Do not take another issue. Keep the shared GitHub issue unchanged and open.
+This is one issue assignment. Read its acceptance criteria before editing. Include the GitHub issue URL and local issue path in READY/BLOCKED messages. Do not take another issue. Use the participant-owned issue URL in workshop.json for assignments and handoffs. Leave the source issue unchanged.

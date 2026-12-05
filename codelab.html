@@ -40,17 +40,17 @@
 <td>Waits for #1 and #2</td>
 </tr>
 </tbody></table>
-<p>The local <code>issues/</code> files are copies of these briefs and work offline. Leave the shared GitHub issues open; your fixes stay local. You do not need the GitHub CLI.</p>
+<p>These links are the source examples. During setup, your AI agent forks the code and creates your own issue copies. The lab uses the URLs in your <code>workshop.json</code>, not the source issue numbers.</p>
 <h3>Who does what</h3>
 <div class="agent-map" role="img" aria-label="You select GitHub issues and instruct the orchestrator. The orchestrator assigns exactly one issue to each coding worker. Workers report back to the orchestrator, which brings results to you for review and approval.">
-<div class="map-node map-user"><strong>You</strong><span>Choose issues #1 and #2</span><span>Review and approve</span></div>
+<div class="map-node map-user"><strong>You</strong><span>Choose your two worker issues</span><span>Review and approve</span></div>
 <div class="map-exchange" aria-hidden="true"><span class="to-next">Instructions</span><span class="to-prev">Results</span></div>
 <div class="map-node"><strong>Orchestrator</strong><span>Checks dependencies</span><span>Assigns one issue per worker</span></div>
 <div class="map-exchange" aria-hidden="true"><span class="to-next">One issue each</span><span class="to-prev">Tested fixes</span></div>
-<div class="map-workers"><div class="map-node"><strong>Worker 01 · Issue #1</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Worker 02 · Issue #2</strong><span>Counts unique emails</span></div></div>
+<div class="map-workers"><div class="map-node"><strong>Worker 01 · Capacity issue</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Worker 02 · Attendee issue</strong><span>Counts unique emails</span></div></div>
 </div>
 
-<p>You command the orchestrator, called the <strong>coordinator</strong> in the prompts. Workers report back to it. You review their fixes before approving issue #3 integration.</p>
+<p>You command the orchestrator, called the <strong>coordinator</strong> in the prompts. Workers report back to it. You review their fixes before approving the summary issue.</p>
 <p>After integration, refresh the app and run the tests. The numbers should match the screenshot and all 11 tests should pass.</p>
 <p>You’ll practise three things:</p>
 <ul>
@@ -61,22 +61,51 @@
 <p>Next: set up the tools and get the starter project. The session has 15 minutes of slides, 40 minutes of practice, and 5 minutes of questions. English guide, Indonesian delivery.</p>
 </section><section id="step-1" class="step" data-label="Setup" tabindex="-1"><p class="step-meta">Setup</p><h1>Setup</h1><p>Install these before the event:</p>
 <ul>
-<li>Node.js 22 or newer and Git.</li>
+<li>Node.js 22 or newer, Git, and the <a href="https://cli.github.com/">GitHub CLI</a>. Sign in with your own GitHub account using <code>gh auth login</code>.</li>
 <li><a href="https://herdr.dev/tui/docs/install/">Herdr TUI</a>.</li>
 <li><a href="https://antigravity.google/docs/getting-started?tab=cli">Antigravity CLI</a>. Sign in, select a Gemini model, and try a prompt. The desktop app alone won’t work for this lab.</li>
 </ul>
 <p>You’ll need internet access and quota for three agent sessions. These commands use macOS or Linux shell syntax; Windows attendees should use a prepared WSL setup. If you get stuck during setup, pair with someone whose tools are ready.</p>
-<h3>Get the project</h3>
-<p>Clone the starter in a new folder. If you have already cloned it, skip this block and stay in the project folder.</p>
-<pre><code class="language-bash">mkdir gdg-workshop-attempt-01 &amp;&amp;
-cd gdg-workshop-attempt-01 &amp;&amp;
-git clone --depth 1 --single-branch https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.git &amp;&amp;
-cd gdg-jakarta-agent-orchestration
+<h3>Ask your agent to prepare your fork</h3>
+<p>Do this before the event. Forking copies the code; ask your agent to create your own copies of the issues too.</p>
+<p>Open your AI coding agent in a fresh folder. Give it this prompt:</p>
+<pre><code class="language-text">Prepare my personal GDG workshop repo. Setup only; do not solve the bugs.
+Source: https://github.com/RaihanParl/gdg-jakarta-agent-orchestration
+
+Use gh to check my signed-in GitHub username. If gh is not installed or
+signed in, tell me what to complete and wait. Never print tokens.
+Fork the source into my personal account. Reuse my existing fork if present.
+Verify its owner is my signed-in username and its parent is the source.
+Do not write to RaihanParl&#39;s repository. Enable Issues on my fork if needed.
+Clone my fork into a fresh starter directory. Keep upstream read-only,
+origin pointing to my fork, and use a fresh branch from upstream/main.
+Set gh&#39;s default repo to my fork. Still pass --repo OWNER/FORK explicitly
+for every issue command; gh can otherwise select the upstream repository.
+
+Copy the three briefs in issues/ into three issues in my fork. Preserve
+acceptance criteria, allowed files and tests. Reuse matching open copies
+instead of creating duplicates. Keep a source-issue link in each body.
+The summary issue depends on my copied capacity and attendee issues;
+use their new URLs, not the source issue numbers.
+Assign the three copies to my signed-in account.
+
+Write workshop.json with repository (OWNER/FORK), owner (my username),
+and issues.capacity, issues.attendees, issues.summary. Each entry contains
+url (my copied issue), sourceUrl (the source issue), and path (local brief).
+Update the Your issue line in each local brief to my copied issue URL;
+keep its Source issue link unchanged.
+Verify all three issue URLs belong to my fork and are assigned to me.
+Do not assume the new issue numbers are 1, 2 and 3.
+Do not push code, close issues, start workers, or change source/tests.
+Show my fork URL, all three copied issue URLs, the absolute clone path,
+and a ready-to-copy cd command for that path. Stop when setup is ready.
 </code></pre>
-<p>Use a new outer folder for each attempt. The two worker folders will sit next to your project, so don’t reuse a previous run’s folder.</p>
+<p>Open a terminal in the clone path your agent prints. Use <strong>that clone</strong> for the rest of the workshop. If you downloaded the ZIP, keep it as the guide and reference files; work in the fresh clone, not the extracted <code>starter</code> folder.</p>
+<p>Check the result with your agent: your GitHub name appears in the fork URL and in all three issue URLs, and <code>workshop.json</code> records the same links. Your issue numbers may differ from the source examples.</p>
 <p>Check the tools from the project folder:</p>
 <pre><code class="language-bash">node --version
 git --version
+gh auth status --hostname github.com
 herdr --version
 agy --help
 </code></pre>
@@ -122,7 +151,7 @@ test -s .agents/skills/herdr/SKILL.md
 </tr>
 </tbody></table>
 <p>The confirmed bookings use <strong>6 seats</strong>, leaving <strong>4</strong>. Ayu’s two bookings count as one unique attendee, so there are <strong>2 attendees</strong>.</p>
-<p>Open the three GitHub issues or their local copies. We’ll assign them like this:</p>
+<p>Open the three issues in your fork, using <code>workshop.json</code>. The file names below identify their roles; their GitHub issue numbers may differ:</p>
 <table>
 <thead>
 <tr>
@@ -132,33 +161,34 @@ test -s .agents/skills/herdr/SKILL.md
 </tr>
 </thead>
 <tbody><tr>
-<td>#1 · <code>issues/01-capacity.md</code></td>
+<td>Capacity · <code>issues/01-capacity.md</code></td>
 <td>Capacity worker</td>
 <td><code>src/capacity.js</code></td>
 </tr>
 <tr>
-<td>#2 · <code>issues/02-attendees.md</code></td>
+<td>Attendees · <code>issues/02-attendees.md</code></td>
 <td>Attendee worker</td>
 <td><code>src/attendees.js</code></td>
 </tr>
 <tr>
-<td>#3 · <code>issues/03-summary.md</code></td>
+<td>Summary · <code>issues/03-summary.md</code></td>
 <td>Coordinator, after your review and approval</td>
 <td><code>src/summary.js</code></td>
 </tr>
 </tbody></table>
-<p>The issue defines the problem and acceptance criteria. The allowed file is a boundary for that issue. Issues #1 and #2 are independent; #3 waits for both reviewed commits. In this small lab the coordinator also owns the integration issue. It does not give a worker a second issue.</p>
+<p>The issue defines the problem and acceptance criteria. The allowed file is a boundary for that issue. The capacity and attendee issues are independent; the summary issue waits for both reviewed commits. In this small lab the coordinator also owns your summary issue. It does not give a worker a second issue.</p>
 <p>The frontend is provided. It reads these functions, so the numbers on screen change when the code is fixed.</p>
 <p>You’ll type shell commands in a normal terminal and paste the supplied prompts into the Antigravity coordinator. A <strong>pane</strong> is one terminal area in Herdr. A <strong>worktree</strong> is a separate checkout for a worker. <strong>READY</strong> is the worker’s message with its commit ID and test result.</p>
 </section><section id="step-3" class="step" data-label="2 / 8" tabindex="-1"><p class="step-meta">Step 2 / 8 · 5 minutes</p><h1>Run the app</h1><p>First, save the starting point in Git:</p>
 <pre><code class="language-bash">git switch -c workshop/local &amp;&amp;
-git add .agents/skills/herdr/SKILL.md &amp;&amp;
-git commit -m &quot;Install release-matched Herdr skill for workshop&quot; &amp;&amp;
+git add workshop.json issues .agents/skills/herdr/SKILL.md &amp;&amp;
+git commit -m &quot;Prepare personal issues and Herdr skill for workshop&quot; &amp;&amp;
 git tag workshop-start &amp;&amp;
 test &quot;$(git rev-parse workshop-start)&quot; = &quot;$(git rev-parse HEAD)&quot; &amp;&amp;
-git cat-file -e workshop-start:.agents/skills/herdr/SKILL.md
+git cat-file -e workshop-start:.agents/skills/herdr/SKILL.md &amp;&amp;
+git cat-file -e workshop-start:workshop.json
 </code></pre>
-<p>Stop if this fails. The <code>workshop-start</code> tag must point to the current commit and include the installed Herdr skill. If that tag already exists, start with a fresh project copy instead of replacing it.</p>
+<p>Stop if this fails. The <code>workshop-start</code> tag must point to the current commit and include <code>workshop.json</code>, your updated issue briefs, and the installed Herdr skill. If that tag already exists, start with a fresh project copy instead of replacing it.</p>
 <p>Run the tests:</p>
 <pre><code class="language-bash">npm test
 </code></pre>
@@ -193,16 +223,16 @@ herdr agent start --help
 <p>Keep the dashboard and this guide open. You now have one terminal running the app and another running Herdr. You’ll open a third terminal for the review commands later.</p>
 </section><section id="step-4" class="step" data-label="3 / 8" tabindex="-1"><p class="step-meta">Step 3 / 8 · 4 minutes</p><h1>Ask for a plan</h1><p>Paste into the Antigravity coordinator:</p>
 <pre><code class="language-text">Use the herdr-orchestration skill in plan-only mode.
-I selected GitHub issues #1 and #2 in
-https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.
-Read AGENTS.md and their offline copies: issues/01-capacity.md
-and issues/02-attendees.md. Read issues/03-summary.md for the dependency.
-Plan one coding worker per selected issue, with its issue URL, acceptance
-criteria, allowed file, branch/worktree, and required test evidence.
-Issue #3 waits for my review and approval. Do not invent extra tasks.
+Read workshop.json. Verify its repository is my personal fork and each
+issue URL belongs to that fork. I selected the capacity and attendee
+issues from that mapping. Read AGENTS.md and their local briefs.
+Plan one worker per issue with its actual URL, acceptance criteria,
+allowed file, branch/worktree, and required test evidence.
+The mapped summary issue waits for my review and approval.
+Do not use the source issues or assume my copied issue numbers.
 Do not start agents or edit files yet.
 </code></pre>
-<p>The coordinator should map issue #1 to the capacity worker and issue #2 to the attendee worker. Issue #3 waits until you have reviewed and approved both fixes.</p>
+<p>The coordinator should use the capacity and attendee URLs from your mapping, with one worker for each. Your summary issue waits until you have reviewed and approved both fixes.</p>
 <table>
 <thead>
 <tr>
@@ -212,22 +242,22 @@ Do not start agents or edit files yet.
 </tr>
 </thead>
 <tbody><tr>
-<td>#1 · Capacity</td>
+<td>Capacity</td>
 <td><code>src/capacity.js</code></td>
 <td><code>npm run test:capacity</code></td>
 </tr>
 <tr>
-<td>#2 · Attendees</td>
+<td>Attendees</td>
 <td><code>src/attendees.js</code></td>
 <td><code>npm run test:attendees</code></td>
 </tr>
 <tr>
-<td>#3 · Summary, later</td>
+<td>Summary, later</td>
 <td><code>src/summary.js</code></td>
 <td><code>npm run test:summary</code></td>
 </tr>
 </tbody></table>
-<p>Check that each worker owns one issue, that its acceptance criteria match the issue, and that #3 is waiting. If the coordinator invents tasks, gives both workers the same issue or file, or starts #3 early, ask it to correct the plan.</p>
+<p>Check that each worker owns one issue, that its acceptance criteria match the issue, and that the summary issue is waiting. If the coordinator invents tasks, gives both workers the same issue or file, or starts the summary early, ask it to correct the plan.</p>
 </section><section id="step-5" class="step" data-label="4 / 8" tabindex="-1"><p class="step-meta">Step 4 / 8 · 5 minutes</p><h1>Read the skill</h1><p>Open <code>.agents/skills/herdr-orchestration/SKILL.md</code> in your editor. Find the rules that tell the coordinator to:</p>
 <ul>
 <li>Check that the first worker can reply before starting the second.</li>
@@ -254,8 +284,9 @@ worker in its own worktree. Use Antigravity CLI and Gemini.
 Bootstrap the first worker and require a pushed identity/cwd/route
 receipt before launching the second. Keep the team allowlist current.
 Then brief both independent workers without waiting for either result.
-Capacity owns only GitHub issue #1 (issues/01-capacity.md);
-attendees owns only GitHub issue #2 (issues/02-attendees.md).
+Use the actual issue URLs in workshop.json. Capacity owns only the
+capacity issue (issues/01-capacity.md); attendees owns only the attendee
+issue (issues/02-attendees.md). Do not use the source repository issues.
 Each brief must include its issue URL, acceptance criteria, allowed file,
 branch/worktree, targeted test, and verified return address.
 Each may commit only its assigned source file after the targeted suite passes.
@@ -265,7 +296,7 @@ Workers must push READY or BLOCKED directly to this verified pane.
 Yield when workers have the work. No polling, agent wait, --wait,
 watchers, extra helpers, remote pushes, or GitHub writes.
 On both READY handoffs, inspect the exact commits and test evidence,
-then pause for my review. Do not integrate or implement issue 03 yet.
+then pause for my review. Do not integrate or implement the summary issue yet.
 </code></pre>
 <p>Antigravity may ask whether you trust a worker’s folder. Check that it is the workshop worktree before approving it.</p>
 <p>The first worker sends a short message confirming its pane, folder, branch, and reply address:</p>
@@ -309,11 +340,12 @@ git --no-pager -C ../gdg-attendees show HEAD -- src/attendees.js
 <p>Match each READY message to its assigned GitHub issue and acceptance criteria. Check that each worker changed only its assigned file. Cancelled bookings should have no effect, the input should stay unchanged, and seat counting should include all confirmed bookings.</p>
 <p>Once you accept both fixes:</p>
 <p>Paste into the Antigravity coordinator:</p>
-<pre><code class="language-text">I reviewed the commits for GitHub issues #1 and #2 against their
+<pre><code class="language-text">I reviewed the commits for my capacity and attendee issues against their
 acceptance criteria and targeted tests.
 Verify their heads still match the reviewed READY handoffs, then
 cherry-pick those two commits into this coordinator checkout.
-I approve integration for issue #3 (issues/03-summary.md) now.
+I approve integration for my summary issue in workshop.json now.
+Read its local brief, issues/03-summary.md.
 You own this integration issue; only edit src/summary.js.
 Reuse both helpers through imports, without duplicating their algorithms.
 Run summary tests, the complete suite, and the demo.
@@ -340,7 +372,7 @@ git diff -- src/summary.js
 <figure class="lesson-figure"><a href="codelab-assets/08-frontend-after.png" target="_blank" rel="noopener" aria-label="Enlarge the completed registration dashboard"><img src="codelab-assets/08-frontend-after.png" alt="Registration dashboard after integration: 4 remaining seats, 2 unique attendees, green fixture status and four available seat blocks" loading="lazy"></a><figcaption>The app after the fixes: 4 remaining seats and 2 attendees. Click to enlarge.</figcaption></figure>
 
 <p>If the numbers are still wrong, check that the server is running from your original project folder and that the changes were saved. Don’t change the frontend to force the expected numbers.</p>
-<p>Read <code>src/summary.js</code>: it should import both helpers. The diff from <code>workshop-start</code> should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. Nothing needs to be pushed to GitHub. The three shared GitHub issues stay open; completing your local exercise does not close them for everyone.</p>
+<p>Read <code>src/summary.js</code>: it should import both helpers. The diff from <code>workshop-start</code> should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. The core lab ends with local changes for your review. Your own issues can be updated later; leave the source repository’s issues untouched. Do not close an issue just because a worker sent READY.</p>
 </section><section id="step-9" class="step" data-label="8 / 8" tabindex="-1"><p class="step-meta">Step 8 / 8 · 3 minutes</p><h1>Change one rule</h1><p>Add one rule to <code>.agents/skills/herdr-orchestration/SKILL.md</code> that would help in your own project. For example: “Include the command used to reproduce the bug in every READY message.”</p>
 <p>Ask the coordinator how that changes its next assignment. You don’t need to start another worker.</p>
 <p>For the discussion: which task could run on its own, what information had to move between agents, and what did you check before accepting the code?</p>

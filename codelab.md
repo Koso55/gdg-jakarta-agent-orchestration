@@ -27,19 +27,19 @@ Use two Antigravity workers to fix the registration counts in this app. Start wi
 | [#2: Unique attendees](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/2) | Count each confirmed email once | Ready |
 | [#3: Event summary](https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/3) | Show both reviewed results in the app | Waits for #1 and #2 |
 
-The local `issues/` files are copies of these briefs and work offline. Leave the shared GitHub issues open; your fixes stay local. You do not need the GitHub CLI.
+These links are the source examples. During setup, your AI agent forks the code and creates your own issue copies. The lab uses the URLs in your `workshop.json`, not the source issue numbers.
 
 ### Who does what
 
 <div class="agent-map" role="img" aria-label="You select GitHub issues and instruct the orchestrator. The orchestrator assigns exactly one issue to each coding worker. Workers report back to the orchestrator, which brings results to you for review and approval.">
-<div class="map-node map-user"><strong>You</strong><span>Choose issues #1 and #2</span><span>Review and approve</span></div>
+<div class="map-node map-user"><strong>You</strong><span>Choose your two worker issues</span><span>Review and approve</span></div>
 <div class="map-exchange" aria-hidden="true"><span class="to-next">Instructions</span><span class="to-prev">Results</span></div>
 <div class="map-node"><strong>Orchestrator</strong><span>Checks dependencies</span><span>Assigns one issue per worker</span></div>
 <div class="map-exchange" aria-hidden="true"><span class="to-next">One issue each</span><span class="to-prev">Tested fixes</span></div>
-<div class="map-workers"><div class="map-node"><strong>Worker 01 · Issue #1</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Worker 02 · Issue #2</strong><span>Counts unique emails</span></div></div>
+<div class="map-workers"><div class="map-node"><strong>Worker 01 · Capacity issue</strong><span>Counts booked seats</span></div><div class="map-node"><strong>Worker 02 · Attendee issue</strong><span>Counts unique emails</span></div></div>
 </div>
 
-You command the orchestrator, called the **coordinator** in the prompts. Workers report back to it. You review their fixes before approving issue #3 integration.
+You command the orchestrator, called the **coordinator** in the prompts. Workers report back to it. You review their fixes before approving the summary issue.
 
 After integration, refresh the app and run the tests. The numbers should match the screenshot and all 11 tests should pass.
 
@@ -56,30 +56,61 @@ Duration: 0:00
 
 Install these before the event:
 
-- Node.js 22 or newer and Git.
+- Node.js 22 or newer, Git, and the [GitHub CLI](https://cli.github.com/). Sign in with your own GitHub account using `gh auth login`.
 - [Herdr TUI](https://herdr.dev/tui/docs/install/).
 - [Antigravity CLI](https://antigravity.google/docs/getting-started?tab=cli). Sign in, select a Gemini model, and try a prompt. The desktop app alone won’t work for this lab.
 
 You’ll need internet access and quota for three agent sessions. These commands use macOS or Linux shell syntax; Windows attendees should use a prepared WSL setup. If you get stuck during setup, pair with someone whose tools are ready.
 
-### Get the project
+### Ask your agent to prepare your fork
 
-Clone the starter in a new folder. If you have already cloned it, skip this block and stay in the project folder.
+Do this before the event. Forking copies the code; ask your agent to create your own copies of the issues too.
 
-```bash
-mkdir gdg-workshop-attempt-01 &&
-cd gdg-workshop-attempt-01 &&
-git clone --depth 1 --single-branch https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.git &&
-cd gdg-jakarta-agent-orchestration
+Open your AI coding agent in a fresh folder. Give it this prompt:
+
+```text
+Prepare my personal GDG workshop repo. Setup only; do not solve the bugs.
+Source: https://github.com/RaihanParl/gdg-jakarta-agent-orchestration
+
+Use gh to check my signed-in GitHub username. If gh is not installed or
+signed in, tell me what to complete and wait. Never print tokens.
+Fork the source into my personal account. Reuse my existing fork if present.
+Verify its owner is my signed-in username and its parent is the source.
+Do not write to RaihanParl's repository. Enable Issues on my fork if needed.
+Clone my fork into a fresh starter directory. Keep upstream read-only,
+origin pointing to my fork, and use a fresh branch from upstream/main.
+Set gh's default repo to my fork. Still pass --repo OWNER/FORK explicitly
+for every issue command; gh can otherwise select the upstream repository.
+
+Copy the three briefs in issues/ into three issues in my fork. Preserve
+acceptance criteria, allowed files and tests. Reuse matching open copies
+instead of creating duplicates. Keep a source-issue link in each body.
+The summary issue depends on my copied capacity and attendee issues;
+use their new URLs, not the source issue numbers.
+Assign the three copies to my signed-in account.
+
+Write workshop.json with repository (OWNER/FORK), owner (my username),
+and issues.capacity, issues.attendees, issues.summary. Each entry contains
+url (my copied issue), sourceUrl (the source issue), and path (local brief).
+Update the Your issue line in each local brief to my copied issue URL;
+keep its Source issue link unchanged.
+Verify all three issue URLs belong to my fork and are assigned to me.
+Do not assume the new issue numbers are 1, 2 and 3.
+Do not push code, close issues, start workers, or change source/tests.
+Show my fork URL, all three copied issue URLs, the absolute clone path,
+and a ready-to-copy cd command for that path. Stop when setup is ready.
 ```
 
-Use a new outer folder for each attempt. The two worker folders will sit next to your project, so don’t reuse a previous run’s folder.
+Open a terminal in the clone path your agent prints. Use **that clone** for the rest of the workshop. If you downloaded the ZIP, keep it as the guide and reference files; work in the fresh clone, not the extracted `starter` folder.
+
+Check the result with your agent: your GitHub name appears in the fork URL and in all three issue URLs, and `workshop.json` records the same links. Your issue numbers may differ from the source examples.
 
 Check the tools from the project folder:
 
 ```bash
 node --version
 git --version
+gh auth status --hostname github.com
 herdr --version
 agy --help
 ```
@@ -118,15 +149,15 @@ Open `fixtures/event.js`. There are 10 seats and four bookings:
 
 The confirmed bookings use **6 seats**, leaving **4**. Ayu’s two bookings count as one unique attendee, so there are **2 attendees**.
 
-Open the three GitHub issues or their local copies. We’ll assign them like this:
+Open the three issues in your fork, using `workshop.json`. The file names below identify their roles; their GitHub issue numbers may differ:
 
 | Issue | Owner | Allowed file |
 | --- | --- | --- |
-| #1 · `issues/01-capacity.md` | Capacity worker | `src/capacity.js` |
-| #2 · `issues/02-attendees.md` | Attendee worker | `src/attendees.js` |
-| #3 · `issues/03-summary.md` | Coordinator, after your review and approval | `src/summary.js` |
+| Capacity · `issues/01-capacity.md` | Capacity worker | `src/capacity.js` |
+| Attendees · `issues/02-attendees.md` | Attendee worker | `src/attendees.js` |
+| Summary · `issues/03-summary.md` | Coordinator, after your review and approval | `src/summary.js` |
 
-The issue defines the problem and acceptance criteria. The allowed file is a boundary for that issue. Issues #1 and #2 are independent; #3 waits for both reviewed commits. In this small lab the coordinator also owns the integration issue. It does not give a worker a second issue.
+The issue defines the problem and acceptance criteria. The allowed file is a boundary for that issue. The capacity and attendee issues are independent; the summary issue waits for both reviewed commits. In this small lab the coordinator also owns your summary issue. It does not give a worker a second issue.
 
 The frontend is provided. It reads these functions, so the numbers on screen change when the code is fixed.
 
@@ -139,14 +170,15 @@ First, save the starting point in Git:
 
 ```bash
 git switch -c workshop/local &&
-git add .agents/skills/herdr/SKILL.md &&
-git commit -m "Install release-matched Herdr skill for workshop" &&
+git add workshop.json issues .agents/skills/herdr/SKILL.md &&
+git commit -m "Prepare personal issues and Herdr skill for workshop" &&
 git tag workshop-start &&
 test "$(git rev-parse workshop-start)" = "$(git rev-parse HEAD)" &&
-git cat-file -e workshop-start:.agents/skills/herdr/SKILL.md
+git cat-file -e workshop-start:.agents/skills/herdr/SKILL.md &&
+git cat-file -e workshop-start:workshop.json
 ```
 
-Stop if this fails. The `workshop-start` tag must point to the current commit and include the installed Herdr skill. If that tag already exists, start with a fresh project copy instead of replacing it.
+Stop if this fails. The `workshop-start` tag must point to the current commit and include `workshop.json`, your updated issue briefs, and the installed Herdr skill. If that tag already exists, start with a fresh project copy instead of replacing it.
 
 Run the tests:
 
@@ -210,25 +242,25 @@ Paste into the Antigravity coordinator:
 
 ```text
 Use the herdr-orchestration skill in plan-only mode.
-I selected GitHub issues #1 and #2 in
-https://github.com/RaihanParl/gdg-jakarta-agent-orchestration.
-Read AGENTS.md and their offline copies: issues/01-capacity.md
-and issues/02-attendees.md. Read issues/03-summary.md for the dependency.
-Plan one coding worker per selected issue, with its issue URL, acceptance
-criteria, allowed file, branch/worktree, and required test evidence.
-Issue #3 waits for my review and approval. Do not invent extra tasks.
+Read workshop.json. Verify its repository is my personal fork and each
+issue URL belongs to that fork. I selected the capacity and attendee
+issues from that mapping. Read AGENTS.md and their local briefs.
+Plan one worker per issue with its actual URL, acceptance criteria,
+allowed file, branch/worktree, and required test evidence.
+The mapped summary issue waits for my review and approval.
+Do not use the source issues or assume my copied issue numbers.
 Do not start agents or edit files yet.
 ```
 
-The coordinator should map issue #1 to the capacity worker and issue #2 to the attendee worker. Issue #3 waits until you have reviewed and approved both fixes.
+The coordinator should use the capacity and attendee URLs from your mapping, with one worker for each. Your summary issue waits until you have reviewed and approved both fixes.
 
 | Issue | Allowed file | Test |
 | --- | --- | --- |
-| #1 · Capacity | `src/capacity.js` | `npm run test:capacity` |
-| #2 · Attendees | `src/attendees.js` | `npm run test:attendees` |
-| #3 · Summary, later | `src/summary.js` | `npm run test:summary` |
+| Capacity | `src/capacity.js` | `npm run test:capacity` |
+| Attendees | `src/attendees.js` | `npm run test:attendees` |
+| Summary, later | `src/summary.js` | `npm run test:summary` |
 
-Check that each worker owns one issue, that its acceptance criteria match the issue, and that #3 is waiting. If the coordinator invents tasks, gives both workers the same issue or file, or starts #3 early, ask it to correct the plan.
+Check that each worker owns one issue, that its acceptance criteria match the issue, and that the summary issue is waiting. If the coordinator invents tasks, gives both workers the same issue or file, or starts the summary early, ask it to correct the plan.
 
 ## Read the skill
 Duration: 5:00
@@ -268,8 +300,9 @@ worker in its own worktree. Use Antigravity CLI and Gemini.
 Bootstrap the first worker and require a pushed identity/cwd/route
 receipt before launching the second. Keep the team allowlist current.
 Then brief both independent workers without waiting for either result.
-Capacity owns only GitHub issue #1 (issues/01-capacity.md);
-attendees owns only GitHub issue #2 (issues/02-attendees.md).
+Use the actual issue URLs in workshop.json. Capacity owns only the
+capacity issue (issues/01-capacity.md); attendees owns only the attendee
+issue (issues/02-attendees.md). Do not use the source repository issues.
 Each brief must include its issue URL, acceptance criteria, allowed file,
 branch/worktree, targeted test, and verified return address.
 Each may commit only its assigned source file after the targeted suite passes.
@@ -279,7 +312,7 @@ Workers must push READY or BLOCKED directly to this verified pane.
 Yield when workers have the work. No polling, agent wait, --wait,
 watchers, extra helpers, remote pushes, or GitHub writes.
 On both READY handoffs, inspect the exact commits and test evidence,
-then pause for my review. Do not integrate or implement issue 03 yet.
+then pause for my review. Do not integrate or implement the summary issue yet.
 ```
 
 Antigravity may ask whether you trust a worker’s folder. Check that it is the workshop worktree before approving it.
@@ -359,11 +392,12 @@ Once you accept both fixes:
 Paste into the Antigravity coordinator:
 
 ```text
-I reviewed the commits for GitHub issues #1 and #2 against their
+I reviewed the commits for my capacity and attendee issues against their
 acceptance criteria and targeted tests.
 Verify their heads still match the reviewed READY handoffs, then
 cherry-pick those two commits into this coordinator checkout.
-I approve integration for issue #3 (issues/03-summary.md) now.
+I approve integration for my summary issue in workshop.json now.
+Read its local brief, issues/03-summary.md.
 You own this integration issue; only edit src/summary.js.
 Reuse both helpers through imports, without duplicating their algorithms.
 Run summary tests, the complete suite, and the demo.
@@ -400,7 +434,7 @@ Now return to the dashboard tab you opened earlier and click **Refresh current c
 
 If the numbers are still wrong, check that the server is running from your original project folder and that the changes were saved. Don’t change the frontend to force the expected numbers.
 
-Read `src/summary.js`: it should import both helpers. The diff from `workshop-start` should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. Nothing needs to be pushed to GitHub. The three shared GitHub issues stay open; completing your local exercise does not close them for everyone.
+Read `src/summary.js`: it should import both helpers. The diff from `workshop-start` should contain three source files. The worker fixes are committed; the summary stays uncommitted for your review. Keep the worktrees. You can commit the summary when you’re happy with it. The core lab ends with local changes for your review. Your own issues can be updated later; leave the source repository’s issues untouched. Do not close an issue just because a worker sent READY.
 
 ## Change one rule
 Duration: 3:00
