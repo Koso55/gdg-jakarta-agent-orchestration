@@ -1,0 +1,21 @@
+{
+  "repository": "Koso55/gdg-jakarta-agent-orchestration",
+  "owner": "Koso55",
+  "issues": {
+    "capacity": {
+      "url": "https://github.com/Koso55/gdg-jakarta-agent-orchestration/issues/1",
+      "sourceUrl": "https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/1",
+      "path": "issues/01-capacity.md"
+    },
+    "attendees": {
+      "url": "https://github.com/Koso55/gdg-jakarta-agent-orchestration/issues/2",
+      "sourceUrl": "https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/2",
+      "path": "issues/02-attendees.md"
+    },
+    "summary": {
+      "url": "https://github.com/Koso55/gdg-jakarta-agent-orchestration/issues/3",
+      "sourceUrl": "https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/3",
+      "path": "issues/03-summary.md"
+    }
+  }
+}
