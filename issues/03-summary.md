@@ -2,7 +2,7 @@
 
 Source issue: https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/3
 
-Your issue: use issues.summary.url in workshop.json after setup.
+Your issue: https://github.com/Koso55/gdg-jakarta-agent-orchestration/issues/3
 
 Dependency: issues 01 and 02 must pass their targeted suites and receive review first. Owner: coordinator, after explicit participant instruction. Edit only `src/summary.js`.
 

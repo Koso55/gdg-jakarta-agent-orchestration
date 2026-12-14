@@ -2,7 +2,7 @@
 
 Source issue: https://github.com/RaihanParl/gdg-jakarta-agent-orchestration/issues/1
 
-Your issue: use this file’s entry in workshop.json after setup.
+Your issue: https://github.com/Koso55/gdg-jakarta-agent-orchestration/issues/1
 
 Owner: capacity worker. Edit only `src/capacity.js`.
 
